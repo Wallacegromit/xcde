@@ -1,0 +1,66 @@
+# xcde front panel configuration
+# Copy to ~/.xcderc (or point $XCDERC / -config at it) and edit.
+#
+#   panel     key=value ...
+#   workspace "Name" color=#rrggbb       (one line per workspace, optional)
+#   control   <button|clock|calendar|mail|trash> label=.. icon=.. command=.. title=..
+#   item      label=.. icon=.. command=..  (entry in previous control's subpanel)
+#   switch                                 (position of the workspace switch)
+#
+# Builtin icons: clock calendar folder home editor terminal mail printer style
+#   apps help trash lock exit calc web fonts load search generic
+# or a path to an .xpm / .xbm file.
+# Builtin commands: @calendar @about @restart @quit @lock @exit
+
+# Workspace colours (CDE palette); names default to the window manager's.
+#workspace "One"   color=#8b9cb0
+#workspace "Two"   color=#c6b2a8
+#workspace "Three" color=#4992a7
+#workspace "Four"  color=#b7878d
+
+# workspaces=auto follows the window manager's number of desktops.
+panel workspaces=auto seconds=true iconsize=48 position=bottom
+panel ontop=false sticky=true skiptaskbar=false confirmexit=true
+panel color="#c6b2a8" switchcolor="#c6b2a8" titlecolor="#8b9cb0"
+panel stripcolor="#999999" handlecolor="#d1d1d2"
+# fonts are X core font names (xlsfonts / xfontsel)
+#panel font="-adobe-new century schoolbook-medium-r-normal--14-*-*-*-p-*-iso8859-1"
+#panel wsfont="-adobe-new century schoolbook-medium-r-normal--20-*-*-*-p-*-iso8859-1"
+panel lock="xdg-screensaver lock" exit=""
+
+control clock    label="Clock"
+control calendar label="Calendar"
+
+control button label="File Manager" icon=folder command="xdg-open \"$HOME\"" title="Folders"
+item label="Home Folder"   icon=home   command="xdg-open \"$HOME\""
+item label="Temp Folder"   icon=folder command="xdg-open /tmp"
+item label="Find File"     icon=search command="xterm -T 'Find File' -e sh -c 'printf \"Find: \"; read p; find \"$HOME\" -iname \"*$p*\" 2>/dev/null | less'"
+
+control button label="Text Editor" icon=editor command="nedit" title="Personal Applications"
+item label="Text Editor"   icon=editor   command="nedit"
+item label="Terminal"      icon=terminal command="xterm"
+item label="Calculator"    icon=calc     command="xcalc"
+item label="Magnifier"     icon=search   command="xmag"
+
+control mail label="Mail" icon=mail command="xdg-email"
+
+switch
+
+control button label="Printer" icon=printer command="xterm -T 'Print Queue' -hold -e lpstat -t" title="Personal Printers"
+item label="Print Queue"   icon=printer command="xterm -T 'Print Queue' -hold -e lpq"
+
+control button label="Style Manager" icon=style command="xfontsel" title="Tools"
+item label="Fonts"         icon=fonts command="xfontsel"
+item label="Performance Meter" icon=load command="xload"
+item label="Restart Panel" icon=generic command="@restart"
+
+control button label="Application Manager" icon=apps command="xdg-open /usr/share/applications" title="Applications"
+item label="Terminal"      icon=terminal command="xterm"
+item label="Clock"         icon=clock    command="xclock"
+item label="Calendar"      icon=calendar command="@calendar"
+
+control button label="Help Manager" icon=help command="xman" title="Help"
+item label="Manual Pages"  icon=help command="xman"
+item label="About Front Panel" icon=generic command="@about"
+
+control trash label="Trash Can" icon=trash command="xdg-open \"$HOME/.local/share/Trash/files\""

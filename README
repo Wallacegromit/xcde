@@ -1,0 +1,59 @@
+xcde - a CDE / HP-VUE style Front Panel built on (Open)Motif only
+==================================================================
+
+Build / install
+---------------
+    make                      # needs libXm, libXt, libX11 headers
+    make install PREFIX=$HOME/.local
+
+Run
+---
+    xcde [-config file] [standard Xt options, e.g. -geometry, -xrm]
+
+The configuration is read from, in order: -config file, $XCDERC,
+~/.xcderc.  If none exists the builtin default (a copy of
+xcderc.sample compiled into the binary) is used.  Start from
+xcderc.sample; unknown keywords/attributes are reported on stderr.
+
+What it does
+------------
+  * Controls: clock (live hands), calendar (today's date, click for a
+    month view), mail, trash, and launcher buttons with an optional
+    subpanel (arrow above the button).  Subpanels open away from the
+    screen edge the panel is on.
+  * Workspace switch: one button per desktop, coloured per workspace,
+    lock / exit buttons and a busy light that flashes while an
+    application starts.  Uses EWMH (_NET_CURRENT_DESKTOP,
+    _NET_DESKTOP_NAMES, ...) so it works with any compliant window
+    manager; workspaces=auto follows the WM's number of desktops.
+    Right-click a workspace button: Go to / Rename (the name is
+    written back to the window manager).
+  * Panel menu: the small button at the top-left, or right-click the
+    left/right handles: Minimize, Raise, Lower, Always on Top, Move to
+    Top/Bottom of Screen, Reload Configuration, About, Quit.
+    Drag the handles to move the panel.
+  * Icons: builtin vector icons (clock calendar folder home editor
+    terminal mail printer style apps help trash lock exit calc web
+    fonts load search generic) scaled to iconsize, or any .xpm/.xbm.
+  * Builtin commands for command=: @calendar @about @restart @quit
+    @lock @exit.
+
+Look
+----
+The defaults follow the classic CDE "Default" palette: beige panel
+(#c6b2a8), grey arrow strip, flat icon buttons, workspace buttons in
+blue / beige / teal / rose with white serif labels, New Century
+Schoolbook fonts and grey CDE-style icons.  Everything can be changed
+in ~/.xcderc:
+
+    panel color=.. switchcolor=.. stripcolor=.. handlecolor=.. titlecolor=..
+    panel font="<X core font>" wsfont="<X core font>" iconsize=48
+    workspace "Name" color=#rrggbb
+
+Files
+-----
+    main.c       widgets, panel, subpanels, workspace switch, menus
+    config.c     ~/.xcderc parser
+    icons.c      builtin icons and pixmap loading
+    ewmh.c       window-manager (EWMH) interaction
+    xcderc.sample  documented sample configuration (also the default)
